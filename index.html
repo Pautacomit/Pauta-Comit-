@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comitê de Crédito — Pauta</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --y1:#F5E03A;--y2:#F2D832;--y3:#F0B832;--y4:#C9941A;
+    --g1:#EBEBEB;--g2:#D9D9D9;--g3:#C4C4C4;--g4:#ADADAD;
+    --g5:#939393;--g6:#787878;--g7:#636363;
+    --bg:#1A1A18;--surface:#242420;--surface2:#2E2E28;
+    --border:rgba(240,184,50,0.18);--border-g:rgba(180,180,160,0.14);
+    --green:#4A9A6A;--red:#C05040;--orange:#D4882A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--g1);min-height:100vh;
+    background-image:radial-gradient(ellipse at 78% 4%,rgba(240,184,50,0.08) 0%,transparent 52%),radial-gradient(ellipse at 4% 96%,rgba(201,148,26,0.05) 0%,transparent 44%);}
+  .color-strip{height:3px;background:linear-gradient(90deg,var(--y1) 0%,var(--y2) 22%,var(--y3) 44%,var(--y4) 60%,var(--g4) 72%,var(--g5) 82%,var(--g6) 90%,var(--g7) 100%);}
+  header{display:flex;align-items:center;justify-content:space-between;padding:26px 40px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:16px;}
+  .logo-main{font-family:'DM Serif Display',serif;font-size:22px;color:var(--y3);}
+  .logo-sub{font-size:10px;color:var(--g6);font-family:'DM Mono',monospace;letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;}
+  .header-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .date-badge{font-family:'DM Mono',monospace;font-size:12px;background:rgba(240,184,50,0.1);border:1px solid rgba(240,184,50,0.22);color:var(--y1);padding:6px 14px;border-radius:6px;}
+  .comite-badge{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:6px;}
+  .badge-a2{background:rgba(74,154,106,0.18);color:#7ED4A0;border:1px solid rgba(74,154,106,0.3);}
+  .badge-a3{background:rgba(192,80,64,0.18);color:#F0907A;border:1px solid rgba(192,80,64,0.3);}
+  .badge-pre{background:rgba(147,147,147,0.18);color:#C4C4C4;border:1px solid rgba(147,147,147,0.3);}
+  nav{display:flex;padding:0 40px;border-bottom:1px solid var(--border-g);overflow-x:auto;}
+  .tab{font-size:13px;font-weight:500;padding:15px 20px;cursor:pointer;color:var(--g6);border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif;}
+  .tab:hover{color:var(--g2);}
+  .tab.active{color:var(--y3);border-bottom-color:var(--y3);}
+  main{padding:30px 40px;max-width:1200px;margin:0 auto;}
+  .section{display:none;}.section.active{display:block;}
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:26px;}
+  .card{background:var(--surface);border:1px solid var(--border-g);border-radius:12px;padding:22px 24px;position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--y3),var(--y1),transparent);}
+  .card-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:2px;color:var(--g6);text-transform:uppercase;margin-bottom:10px;}
+  .card-value{font-family:'DM Serif Display',serif;font-size:38px;color:var(--y3);line-height:1;}
+  .card-desc{font-size:12px;color:var(--g6);margin-top:6px;}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;border:none;font-family:'DM Sans',sans-serif;}
+  .btn-primary{background:var(--y3);color:#1A1A10;}
+  .btn-primary:hover{background:var(--y1);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--g3);border:1px solid var(--border-g);}
+  .btn-ghost:hover{border-color:var(--y3);color:var(--y3);}
+  .btn-warn{background:rgba(212,136,42,0.15);color:#F0A840;border:1px solid rgba(212,136,42,0.3);}
+  .btn-warn:hover{background:rgba(212,136,42,0.25);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;}
+  .pauta-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+  .pauta-title{font-family:'DM Serif Display',serif;font-size:26px;color:var(--y3);}
+  .regional-block{background:var(--surface);border:1px solid var(--border-g);border-radius:12px;margin-bottom:14px;overflow:hidden;}
+  .regional-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border-g);background:rgba(240,184,50,0.04);}
+  .regional-name{font-family:'DM Serif Display',serif;font-size:18px;color:var(--y3);display:flex;align-items:center;gap:10px;}
+  .regional-order-badge{font-family:'DM Mono',monospace;font-size:10px;background:rgba(240,184,50,0.12);color:var(--y1);padding:3px 8px;border-radius:4px;letter-spacing:1px;}
+  .caso-list{padding:6px 0;}
+  .caso-item{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid rgba(180,180,160,0.07);transition:background .15s;}
+  .caso-item:last-child{border-bottom:none;}
+  .caso-item:hover{background:rgba(240,184,50,0.04);}
+  .caso-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--y3);min-width:26px;font-weight:500;}
+  .caso-nome{flex:1;font-size:14px;font-weight:500;color:var(--g1);}
+  .tag{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:4px;}
+  .tag-a2{background:rgba(74,154,106,0.18);color:#7ED4A0;}
+  .tag-a3{background:rgba(192,80,64,0.15);color:#F0907A;}
+  .tag-ret-com{background:rgba(212,136,42,0.18);color:#F0A840;}
+  .tag-ret-cred{background:rgba(192,80,64,0.15);color:#F0907A;}
+  .retirados-section{border:1px solid rgba(212,136,42,0.2);border-radius:12px;padding:20px;margin-top:16px;background:rgba(212,136,42,0.04);}
+  .retirados-title{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:12px;}
+  .retirado-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(212,136,42,0.08);font-size:13px;flex-wrap:wrap;}
+  .retirado-item:last-child{border-bottom:none;}
+  .retirado-just{font-size:12px;color:var(--g5);font-style:italic;width:100%;margin-top:4px;padding-left:2px;}
+  .form-card{background:var(--surface);border:1px solid var(--border-g);border-radius:12px;padding:26px;margin-bottom:20px;}
+  .form-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--y3);margin-bottom:22px;}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:20px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;}
+  .form-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.5px;color:var(--g6);text-transform:uppercase;}
+  .form-input,.form-select{background:var(--surface2);border:1px solid var(--border-g);border-radius:8px;padding:10px 13px;font-size:14px;color:var(--g1);font-family:'DM Sans',sans-serif;transition:border-color .2s;outline:none;width:100%;}
+  .form-input:focus,.form-select:focus{border-color:var(--y3);}
+  .form-select option{background:#242420;}
+  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border-g);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead tr{background:rgba(240,184,50,0.06);}
+  thead th{padding:13px 16px;text-align:left;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--g6);text-transform:uppercase;font-weight:500;white-space:nowrap;}
+  tbody tr{border-top:1px solid rgba(180,180,160,0.07);transition:background .15s;}
+  tbody tr:hover{background:rgba(240,184,50,0.03);}
+  tbody td{padding:12px 16px;color:var(--g2);vertical-align:middle;}
+  .action-btn{background:none;border:none;cursor:pointer;padding:4px 8px;border-radius:4px;font-size:12px;color:var(--g6);transition:all .15s;}
+  .action-btn:hover{background:rgba(192,80,64,0.15);color:#F0907A;}
+  .rotation-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:680px){.rotation-grid{grid-template-columns:1fr;}}
+  .rotation-card{background:var(--surface);border:1px solid var(--border-g);border-radius:12px;overflow:hidden;}
+  .rotation-card-header{padding:16px 20px;background:rgba(240,184,50,0.05);border-bottom:1px solid var(--border-g);}
+  .rotation-card-title{font-family:'DM Serif Display',serif;font-size:17px;color:var(--y3);}
+  .rotation-item{display:flex;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid rgba(180,180,160,0.06);}
+  .rotation-item:last-child{border-bottom:none;}
+  .rotation-pos{font-family:'DM Mono',monospace;font-size:12px;color:var(--y3);min-width:22px;text-align:center;}
+  .rotation-regional{font-size:13px;font-weight:500;color:var(--g2);}
+  .rotation-note{font-size:10px;color:var(--g6);margin-left:auto;font-family:'DM Mono',monospace;}
+  .rotate-btn-wrap{padding:14px 20px;display:flex;gap:10px;flex-wrap:wrap;}
+  /* ORDEM MANUAL */
+  .ordem-manual-card{background:var(--surface);border:2px solid rgba(212,136,42,0.3);border-radius:12px;padding:22px;margin-top:24px;}
+  .ordem-manual-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--orange);margin-bottom:6px;}
+  .ordem-manual-aviso{font-size:12px;color:var(--g6);margin-bottom:18px;line-height:1.6;padding:10px 14px;background:rgba(212,136,42,0.06);border-radius:8px;border-left:3px solid var(--orange);}
+  .ordem-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+  .ordem-item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface2);border:1px solid var(--border-g);border-radius:8px;}
+  .ordem-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--y3);min-width:24px;font-weight:600;}
+  .ordem-name{font-size:13px;font-weight:500;color:var(--g2);flex:1;}
+  .ordem-arrows{display:flex;gap:6px;margin-left:auto;}
+  .arrow-btn{background:var(--surface);border:1px solid var(--border-g);color:var(--g4);border-radius:6px;width:34px;height:34px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+  .arrow-btn:hover:not(:disabled){border-color:var(--y3);color:var(--y3);}
+  .arrow-btn:disabled{opacity:.2;cursor:not-allowed;}
+  .export-preview{background:#111110;border:1px solid var(--border-g);border-radius:12px;padding:26px;font-family:'DM Mono',monospace;font-size:13px;line-height:1.9;white-space:pre-wrap;color:var(--g2);margin-bottom:18px;max-height:420px;overflow-y:auto;}
+  .export-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .flex-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .section-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--g1);margin-bottom:20px;}
+  .info-box{background:rgba(240,184,50,0.05);border:1px solid rgba(240,184,50,0.14);border-radius:8px;padding:13px 17px;font-size:13px;color:var(--y1);margin-bottom:20px;display:flex;gap:10px;align-items:flex-start;line-height:1.5;}
+  .warn-box{background:rgba(212,136,42,0.06);border:1px solid rgba(212,136,42,0.2);border-radius:8px;padding:13px 17px;font-size:13px;color:#F0A840;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start;line-height:1.5;}
+  .empty-state{text-align:center;padding:48px;color:var(--g6);font-size:14px;}
+  .empty-state span{display:block;font-size:32px;margin-bottom:12px;}
+  ::-webkit-scrollbar{width:6px;height:6px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:var(--g7);border-radius:3px;}
+  .toast{position:fixed;bottom:26px;right:26px;background:var(--surface2);border:1px solid var(--y3);color:var(--y3);padding:11px 18px;border-radius:8px;font-size:13px;font-weight:500;transform:translateY(80px);opacity:0;transition:all .3s;z-index:999;pointer-events:none;}
+  .toast.show{transform:translateY(0);opacity:1;}
+  /* PRÉ COMITÊ */
+  .pre-title{font-family:'DM Serif Display',serif;font-size:26px;color:var(--g3);}
+  .pre-subtitle{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:1.5px;color:var(--g6);text-transform:uppercase;margin-top:4px;}
+  .pre-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;background:rgba(147,147,147,0.12);color:var(--g4);border:1px solid rgba(147,147,147,0.2);}
+  .pre-form-card{background:var(--surface);border:1px solid var(--border-g);border-radius:12px;padding:20px 24px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;}
+  .pre-list{display:flex;flex-direction:column;gap:12px;}
+  .pre-caso-block{background:var(--surface);border:1px solid var(--border-g);border-radius:12px;overflow:hidden;display:flex;align-items:center;padding:16px 20px;gap:16px;}
+  .pre-caso-num{font-family:'DM Mono',monospace;font-size:18px;color:var(--g6);min-width:32px;}
+  .pre-caso-info{flex:1;}
+  .pre-caso-nome{font-family:'DM Serif Display',serif;font-size:19px;color:var(--g2);}
+  .pre-caso-regional{font-size:11px;color:var(--g6);font-family:'DM Mono',monospace;margin-top:3px;letter-spacing:0.5px;}
+  .pre-export-preview{background:#111110;border:1px solid var(--border-g);border-radius:12px;padding:26px;font-family:'DM Mono',monospace;font-size:13px;line-height:1.9;white-space:pre-wrap;color:var(--g2);margin-bottom:18px;max-height:380px;overflow-y:auto;}
+</style>
+</head>
+<body>
+<div class="color-strip"></div>
+<header>
+  <div>
+    <div class="logo-main">Comitê de Crédito PJ</div>
+    <div class="logo-sub">Atacado · Gestão de Pauta</div>
+  </div>
+  <div class="header-meta">
+    <div class="date-badge" id="dateBadge">—</div>
+    <div class="comite-badge" id="comiteBadge">—</div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="showTab('pauta')">📋 Pauta do Dia</button>
+  <button class="tab" onclick="showTab('precomite')">🔍 Pré Comitê</button>
+  <button class="tab" onclick="showTab('adicionar')">➕ Adicionar Caso</button>
+  <button class="tab" onclick="showTab('casos')">📁 Todos os Casos</button>
+  <button class="tab" onclick="showTab('rotacao')">🔄 Ordem Rotativa</button>
+  <button class="tab" onclick="showTab('exportar')">📤 Exportar</button>
+</nav>
+
+<main>
+
+<!-- PAUTA -->
+<div class="section active" id="sec-pauta">
+  <div class="pauta-header">
+    <div class="pauta-title">Pauta de Hoje</div>
+    <div class="flex-row">
+      <button class="btn btn-ghost" onclick="showTab('adicionar')">+ Adicionar Caso</button>
+      <button class="btn btn-primary" onclick="gerarPauta()">⚡ Gerar / Atualizar Pauta</button>
+    </div>
+  </div>
+  <div class="cards-grid" id="statsCards"></div>
+  <div id="pautaConteudo"></div>
+</div>
+
+<!-- PRÉ COMITÊ -->
+<div class="section" id="sec-precomite">
+  <div class="pauta-header">
+    <div>
+      <div class="pre-title">Pré Comitê — Quinta-feira</div>
+      <div class="pre-subtitle">Alçada 3 · Revisão prévia dos casos de sexta</div>
+    </div>
+    <div class="flex-row">
+      <span class="pre-badge">🔍 Ordem de entrada</span>
+      <button class="btn btn-ghost" onclick="copiarPreComite()">📋 Copiar</button>
+    </div>
+  </div>
+  <div class="pre-form-card">
+    <div class="form-group" style="flex:2;min-width:200px;">
+      <label class="form-label">Nome da Empresa</label>
+      <input class="form-input" id="pre-empresa" placeholder="">
+    </div>
+    <div class="form-group" style="flex:1;min-width:160px;">
+      <label class="form-label">Regional</label>
+      <select class="form-select" id="pre-regional">
+        <option value="">Selecione...</option>
+        <option>NORDESTE</option><option>SUL</option><option>RJ/MG/ES</option>
+        <option>CENTRO OESTE</option><option>SÃO PAULO CAPITAL</option>
+        <option>SÃO PAULO LITORAL</option><option>SÃO PAULO INTERIOR</option><option>CORPORATE</option>
+      </select>
+    </div>
+    <div class="form-group" style="flex:1;min-width:140px;">
+      <label class="form-label">Data (quinta-feira)</label>
+      <input class="form-input" type="date" id="pre-data">
+    </div>
+    <button class="btn btn-primary" id="btnAdicionarPre" onclick="adicionarPreCaso()" style="align-self:flex-end;">Adicionar</button>
+  </div>
+  <div class="info-box">🔍 <span>Os casos do Pré Comitê são exibidos na <strong>ordem em que foram inseridos</strong>, sem ordenação por regional.</span></div>
+  <div class="cards-grid" id="preStatsCards"></div>
+  <div class="pre-list" id="preConteudo"></div>
+  <div style="margin-top:24px;">
+    <div style="font-family:'DM Mono';font-size:10px;letter-spacing:2px;color:var(--g6);text-transform:uppercase;margin-bottom:12px;">Texto para exportar</div>
+    <div class="pre-export-preview" id="preExportPreview">—</div>
+    <button class="btn btn-ghost" onclick="copiarPreComite()">📋 Copiar para área de transferência</button>
+  </div>
+</div>
+
+<!-- ADICIONAR -->
+<div class="section" id="sec-adicionar">
+  <div class="form-card">
+    <div class="form-title">Adicionar Caso ao Comitê</div>
+    <div class="form-grid">
+      <div class="form-group" style="grid-column:1/-1">
+        <label class="form-label">Nome da Empresa</label>
+        <input class="form-input" id="inp-empresa" placeholder="">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Regional</label>
+        <select class="form-select" id="inp-regional">
+          <option value="">Selecione...</option>
+          <option>NORDESTE</option><option>SUL</option><option>RJ/MG/ES</option>
+          <option>CENTRO OESTE</option><option>SÃO PAULO CAPITAL</option>
+          <option>SÃO PAULO LITORAL</option><option>SÃO PAULO INTERIOR</option><option>CORPORATE</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Alçada</label>
+        <select class="form-select" id="inp-alcada">
+          <option value="">Selecione...</option>
+          <option value="A2">Alçada 2</option>
+          <option value="A3">Alçada 3</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Caso Retirado?</label>
+        <select class="form-select" id="inp-retirado" onchange="toggleJustificativa()">
+          <option value="nao">Não</option>
+          <option value="comercial">Sim — pelo Comercial</option>
+          <option value="credito">Sim — pelo Crédito</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Data do Comitê</label>
+        <input class="form-input" type="date" id="inp-data">
+      </div>
+      <div class="form-group" id="grupo-justificativa" style="grid-column:1/-1;display:none;">
+        <label class="form-label">Justificativa da Retirada</label>
+        <textarea class="form-input" id="inp-justificativa" rows="3" placeholder="Descreva o motivo da retirada..." style="resize:vertical;line-height:1.5;"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="adicionarCaso()">Adicionar Caso</button>
+  </div>
+  <div class="info-box">ℹ️ <span>Para retirar um caso já pautado, adicione a mesma empresa novamente selecionando <strong>"Caso Retirado"</strong> — ela sairá da pauta e irá para a seção de casos retirados.</span></div>
+</div>
+
+<!-- TODOS OS CASOS -->
+<div class="section" id="sec-casos">
+  <div class="flex-row" style="margin-bottom:20px;">
+    <div class="section-title" style="margin-bottom:0">Todos os Casos</div>
+    <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;">
+      <select class="form-select" style="width:auto;" id="filtroData" onchange="renderTabela()"><option value="">Todas as datas</option></select>
+      <select class="form-select" style="width:auto;" id="filtroRegional" onchange="renderTabela()">
+        <option value="">Todas as regionais</option>
+        <option>NORDESTE</option><option>SUL</option><option>RJ/MG/ES</option>
+        <option>CENTRO OESTE</option><option>SÃO PAULO CAPITAL</option>
+        <option>SÃO PAULO LITORAL</option><option>SÃO PAULO INTERIOR</option><option>CORPORATE</option>
+      </select>
+      <select class="form-select" style="width:auto;" id="filtroStatus" onchange="renderTabela()">
+        <option value="">Todos os status</option>
+        <option value="nao">Ativos</option>
+        <option value="retirado">Retirados</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Empresa</th><th>Regional</th><th>Alçada</th><th>Status</th><th>Justificativa</th><th>Data Retirada</th><th>Data Comitê</th><th></th></tr></thead>
+      <tbody id="tabelaCasos"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ROTAÇÃO -->
+<div class="section" id="sec-rotacao">
+  <div class="info-box">🔄 <span>A ordem rotativa garante que cada regional passe em <strong>primeiro e último lugar</strong> ao longo do ciclo. Seg–Qua (Alçada 2) e Sextas (Alçada 3) têm ciclos independentes.</span></div>
+  <div class="rotation-grid">
+    <div class="rotation-card">
+      <div class="rotation-card-header">
+        <div class="rotation-card-title">Seg – Qua · Alçada 2</div>
+        <div style="font-size:10px;color:var(--g6);font-family:'DM Mono';margin-top:3px;letter-spacing:1px;">16H00 · COMITÊ SEMANAL</div>
+      </div>
+      <div id="rotA2"></div>
+      <div class="rotate-btn-wrap">
+        <button class="btn btn-ghost" onclick="rotacionar('a2')">Avançar Ciclo →</button>
+        <button class="btn btn-ghost" onclick="resetRotacao('a2')">Reset</button>
+      </div>
+    </div>
+    <div class="rotation-card">
+      <div class="rotation-card-header">
+        <div class="rotation-card-title">Sexta-feira · Alçada 3</div>
+        <div style="font-size:10px;color:var(--g6);font-family:'DM Mono';margin-top:3px;letter-spacing:1px;">10H30 · COMITÊ SEMANAL</div>
+      </div>
+      <div id="rotA3"></div>
+      <div class="rotate-btn-wrap">
+        <button class="btn btn-ghost" onclick="rotacionar('a3')">Avançar Ciclo →</button>
+        <button class="btn btn-ghost" onclick="resetRotacao('a3')">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDEM MANUAL DO DIA -->
+  <div class="ordem-manual-card">
+    <div class="ordem-manual-title">⚠️ Ajuste de Ordem para Hoje</div>
+    <div class="ordem-manual-aviso">
+      Esta seção deve ser utilizada <strong>somente quando solicitado por um Superintendente ou superior</strong>, em casos onde haja um compromisso específico que exija alteração da ordem pré-definida. Arraste as regionais para reordenar a pauta do dia.
+    </div>
+    <div class="ordem-list" id="ordemDragList"></div>
+    <div class="flex-row">
+      <button class="btn btn-warn" onclick="salvarOrdemManual()">💾 Aplicar ordem para hoje</button>
+      <button class="btn btn-ghost" onclick="resetOrdemManual()">↺ Restaurar ordem rotativa</button>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border-g);border-radius:12px;padding:20px;">
+    <div style="font-family:'DM Mono';font-size:10px;letter-spacing:2px;color:var(--g6);text-transform:uppercase;margin-bottom:14px;">Histórico de primeiros lugares</div>
+    <div id="historicoRot"></div>
+  </div>
+</div>
+
+<!-- EXPORTAR -->
+<div class="section" id="sec-exportar">
+  <div class="section-title">Exportar Pauta</div>
+  <div class="info-box">📤 <span>Copie o texto abaixo e cole direto no <strong>Teams</strong>, WhatsApp ou e-mail.</span></div>
+  <div class="export-preview" id="exportPreview">—</div>
+  <div class="export-actions">
+    <button class="btn btn-primary" onclick="copiarTexto()">📋 Copiar para área de transferência</button>
+    <button class="btn btn-ghost" onclick="gerarPauta();updateExport()">🔄 Atualizar</button>
+  </div>
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// DADOS
+// ══════════════════════════════════════
+const REGIONAIS = ['NORDESTE','SUL','RJ/MG/ES','CENTRO OESTE','SÃO PAULO CAPITAL','SÃO PAULO LITORAL','SÃO PAULO INTERIOR','CORPORATE'];
+
+function loadState(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}}
+function saveState(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+
+let casos    = loadState('cc_casos',[]);
+let preCasos = loadState('cc_precasos',[]);
+let rotA2    = loadState('cc_rotA2',[...REGIONAIS]);
+let rotA3    = loadState('cc_rotA3',[...REGIONAIS].reverse());
+let histA2   = loadState('cc_histA2',[]);
+let histA3   = loadState('cc_histA3',[]);
+let ordemManual = loadState('cc_ordemManual', null); // null = usa rotação
+
+// ── TABS ──
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const tabs={pauta:0,precomite:1,adicionar:2,casos:3,rotacao:4,exportar:5};
+  document.querySelectorAll('.tab')[tabs[id]].classList.add('active');
+  if(id==='casos'){renderTabela();updateFiltroData();}
+  if(id==='rotacao'){renderRotacao();renderOrdemDrag();}
+  if(id==='pauta') gerarPauta();
+  if(id==='precomite') renderPreConteudo();
+  if(id==='exportar'){gerarPauta();updateExport();}
+}
+
+// ── DATA / HEADER ──
+function hoje(){return new Date().toISOString().split('T')[0];}
+function formatDateBR(iso){if(!iso)return'';const[y,m,d]=iso.split('-');return`${d}/${m}/${y}`;}
+function diaSemana(iso){if(!iso)return new Date().getDay();const[y,m,d]=iso.split('-');return new Date(y,m-1,d).getDay();}
+
+function updateHeader(){
+  const dh=hoje(); document.getElementById('dateBadge').textContent=formatDateBR(dh);
+  const dia=diaSemana(dh); const cb=document.getElementById('comiteBadge');
+  // Seg=1, Ter=2, Qua=3 → Alçada 2 | Qui=4 → Pré Comitê | Sex=5 → Alçada 3
+  if(dia===5){cb.textContent='ALÇADA 3 · 10h30 · SEXTA';cb.className='comite-badge badge-a3';}
+  else if(dia>=1&&dia<=3){cb.textContent='ALÇADA 2 · 16h00 · SEG–QUA';cb.className='comite-badge badge-a2';}
+  else if(dia===4){cb.textContent='PRÉ COMITÊ · QUINTA';cb.className='comite-badge badge-pre';}
+  else{cb.textContent='SEM COMITÊ HOJE';cb.className='comite-badge badge-a2';cb.style.opacity='0.45';}
+}
+
+// ── FORM HELPERS ──
+function toggleJustificativa(){
+  const val=document.getElementById('inp-retirado').value;
+  document.getElementById('grupo-justificativa').style.display=val!=='nao'?'block':'none';
+  if(val==='nao')document.getElementById('inp-justificativa').value='';
+}
+
+// ── ADICIONAR CASO ──
+function adicionarCaso(){
+  const empresa=document.getElementById('inp-empresa').value.trim();
+  const regional=document.getElementById('inp-regional').value;
+  const alcada=document.getElementById('inp-alcada').value;
+  const retirado=document.getElementById('inp-retirado').value;
+  const justificativa=document.getElementById('inp-justificativa').value.trim();
+  const data=document.getElementById('inp-data').value;
+  if(!empresa||!regional||!alcada||!data){toast('Preencha todos os campos obrigatórios.');return;}
+
+  // Se for retirado, remove o caso ativo anterior da mesma empresa/regional/data
+  if(retirado!=='nao'){
+    casos=casos.map(c=>{
+      if(c.empresa.toLowerCase()===empresa.toLowerCase()&&c.regional===regional&&c.data===data&&c.retirado==='nao'){
+        return{...c,retirado,justificativa,dataRetirada:hoje()};
+      }
+      return c;
+    });
+    // Verifica se encontrou e atualizou algum
+    const jaExiste=casos.find(c=>c.empresa.toLowerCase()===empresa.toLowerCase()&&c.regional===regional&&c.data===data&&c.retirado!=='nao');
+    if(!jaExiste){
+      // Adiciona como novo caso já retirado
+      casos.push({id:Date.now(),empresa,regional,alcada,retirado,justificativa,data,dataRetirada:hoje()});
+    }
+  } else {
+    casos.push({id:Date.now(),empresa,regional,alcada,retirado:'nao',justificativa:'',data,dataRetirada:''});
+  }
+
+  saveState('cc_casos',casos);
+  document.getElementById('inp-empresa').value='';
+  document.getElementById('inp-regional').value='';
+  document.getElementById('inp-alcada').value='';
+  document.getElementById('inp-retirado').value='nao';
+  document.getElementById('inp-justificativa').value='';
+  document.getElementById('grupo-justificativa').style.display='none';
+  document.getElementById('inp-data').value=hoje();
+  toast(retirado!=='nao'?`⚠️ "${empresa}" marcado como retirado!`:`✅ "${empresa}" adicionado!`);
+  renderTabela(); updateFiltroData(); gerarPauta();
+}
+
+// ── REMOVER CASO ──
+function removerCaso(id){
+  if(!confirm('Remover este caso permanentemente?'))return;
+  casos=casos.filter(c=>String(c.id)!==String(id));
+  saveState('cc_casos',casos);
+  renderTabela(); gerarPauta(); toast('Caso removido.');
+}
+
+// ── ATUALIZAR STATUS ──
+function marcarRetirado(id,tipo){
+  const c=casos.find(c=>String(c.id)===String(id));
+  if(!c)return;
+  if(tipo!=='nao'){
+    const nova=prompt('Justificativa da retirada (opcional):',c.justificativa||'');
+    if(nova===null)return;
+    c.justificativa=nova;
+    c.dataRetirada=hoje();
+  } else {
+    c.justificativa='';
+    c.dataRetirada='';
+  }
+  c.retirado=tipo;
+  saveState('cc_casos',casos);
+  renderTabela(); gerarPauta(); toast('Status atualizado.');
+}
+
+// ── TABELA ──
+function updateFiltroData(){
+  const datas=[...new Set(casos.map(c=>c.data))].sort().reverse();
+  const sel=document.getElementById('filtroData'); const cur=sel.value;
+  sel.innerHTML='<option value="">Todas as datas</option>';
+  datas.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=formatDateBR(d);if(d===cur)o.selected=true;sel.appendChild(o);});
+}
+
+function renderTabela(){
+  updateFiltroData();
+  const filtData=document.getElementById('filtroData').value;
+  const filtReg=document.getElementById('filtroRegional').value;
+  const filtStatus=document.getElementById('filtroStatus').value;
+  let lista=casos.filter(c=>{
+    if(filtData&&c.data!==filtData)return false;
+    if(filtReg&&c.regional!==filtReg)return false;
+    if(filtStatus==='nao'&&c.retirado!=='nao')return false;
+    if(filtStatus==='retirado'&&c.retirado==='nao')return false;
+    return true;
+  }).sort((a,b)=>b.data.localeCompare(a.data)||a.regional.localeCompare(b.regional));
+
+  const tbody=document.getElementById('tabelaCasos');
+  if(!lista.length){tbody.innerHTML=`<tr><td colspan="9"><div class="empty-state"><span>📁</span>Nenhum caso encontrado.</div></td></tr>`;return;}
+  const retOpts={nao:'',comercial:'Ret. Comercial',credito:'Ret. Crédito'};
+  tbody.innerHTML=lista.map((c,i)=>`
+    <tr>
+      <td style="color:var(--g6);font-family:'DM Mono';font-size:11px;">${i+1}</td>
+      <td style="font-weight:500;${c.retirado!=='nao'?'text-decoration:line-through;color:var(--g6)':''}">${c.empresa}</td>
+      <td style="font-size:12px;color:var(--y3);">${c.regional}</td>
+      <td><span class="tag tag-${c.alcada.toLowerCase()}">${c.alcada}</span></td>
+      <td>${c.retirado!=='nao'?`<span class="tag tag-ret-${c.retirado==='comercial'?'com':'cred'}">${retOpts[c.retirado]}</span>`:'<span style="color:var(--g6);font-size:12px;">Ativo</span>'}</td>
+      <td style="font-size:12px;color:var(--g5);font-style:italic;max-width:200px;">${c.justificativa||'—'}</td>
+      <td style="font-family:'DM Mono';font-size:11px;color:var(--g6);">${c.dataRetirada?formatDateBR(c.dataRetirada):'—'}</td>
+      <td style="font-family:'DM Mono';font-size:11px;color:var(--g6);">${formatDateBR(c.data)}</td>
+      <td>
+        <select onchange="marcarRetirado('${c.id}',this.value)" style="background:transparent;border:none;color:var(--g6);font-size:12px;cursor:pointer;font-family:'DM Sans';">
+          <option value="nao" ${c.retirado==='nao'?'selected':''}>Ativo</option>
+          <option value="comercial" ${c.retirado==='comercial'?'selected':''}>Ret. Comercial</option>
+          <option value="credito" ${c.retirado==='credito'?'selected':''}>Ret. Crédito</option>
+        </select>
+        <button class="action-btn" onclick="removerCaso('${c.id}')">✕</button>
+      </td>
+    </tr>`).join('');
+}
+
+// ── GERAR PAUTA ──
+function getOrdemDoDia(){
+  // Usa ordem manual se existir para hoje, senão usa rotação
+  if(ordemManual&&ordemManual.data===hoje()) return ordemManual.ordem;
+  const dia=diaSemana(hoje());
+  return dia===5?rotA3:rotA2;
+}
+
+function gerarPauta(){
+  const dh=hoje(); const dia=diaSemana(dh);
+  const alcadaDia=dia===5?'A3':'A2';
+  const rotacao=getOrdemDoDia();
+  const casosHoje=casos.filter(c=>c.data===dh&&c.retirado==='nao');
+  const casosRetirados=casos.filter(c=>c.data===dh&&c.retirado!=='nao');
+  const regionaisComCaso=[...new Set(casosHoje.map(c=>c.regional))];
+  const ordemManualAtiva=ordemManual&&ordemManual.data===dh;
+
+  document.getElementById('statsCards').innerHTML=`
+    <div class="card"><div class="card-label">Casos Ativos Hoje</div><div class="card-value">${casosHoje.length}</div><div class="card-desc">${regionaisComCaso.length} regional(is)</div></div>
+    <div class="card"><div class="card-label">Tipo de Comitê</div><div class="card-value" style="font-size:22px;">${dia===4?'Pré Comitê':alcadaDia==='A2'?'Alçada 2':'Alçada 3'}</div><div class="card-desc">${dia===4?'Quinta · Pré Comitê':alcadaDia==='A2'?'Seg–Qua · 16h00':'Sexta · 10h30'}</div></div>
+    <div class="card"><div class="card-label">Casos Retirados</div><div class="card-value" style="color:var(--orange);">${casosRetirados.length}</div><div class="card-desc">comercial ou crédito</div></div>
+    <div class="card"><div class="card-label">Data</div><div class="card-value" style="font-size:22px;">${formatDateBR(dh)}</div><div class="card-desc">${ordemManualAtiva?'⚠️ Ordem manual ativa':['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][dia]}</div></div>`;
+
+  if(!casosHoje.length&&!casosRetirados.length){
+    document.getElementById('pautaConteudo').innerHTML=`<div class="empty-state"><span>📋</span>Nenhum caso cadastrado para hoje.<br>Use a aba <strong>Adicionar Caso</strong> para incluir propostas.</div>`;
+    updateExport(); return;
+  }
+
+  const regionaisOrdenadas=rotacao.filter(r=>regionaisComCaso.includes(r));
+  regionaisComCaso.forEach(r=>{if(!regionaisOrdenadas.includes(r))regionaisOrdenadas.push(r);});
+
+  let contador=1; let html='';
+  if(ordemManualAtiva){
+    html+=`<div class="warn-box">⚠️ <span>Ordem manual ativa para hoje, solicitada por Superintendente ou superior. A ordem rotativa será retomada amanhã.</span></div>`;
+  }
+
+  regionaisOrdenadas.forEach(reg=>{
+    const casosReg=casosHoje.filter(c=>c.regional===reg); if(!casosReg.length)return;
+    const posicao=regionaisOrdenadas.indexOf(reg)+1;
+    html+=`<div class="regional-block">
+      <div class="regional-header">
+        <div class="regional-name">${reg}<span class="regional-order-badge">${posicao}º na pauta</span></div>
+        <span style="font-family:'DM Mono';font-size:11px;color:var(--g6);">${casosReg.length} caso(s)</span>
+      </div>
+      <div class="caso-list">
+        ${casosReg.map(c=>`<div class="caso-item"><span class="caso-num">${contador++}.</span><span class="caso-nome">${c.empresa}</span><span class="tag tag-${c.alcada.toLowerCase()}">${c.alcada}</span></div>`).join('')}
+      </div>
+    </div>`;
+  });
+
+  if(casosRetirados.length){
+    html+=`<div class="retirados-section"><div class="retirados-title">⚠ Casos Retirados</div>
+      ${casosRetirados.map(c=>`<div class="retirado-item">
+        <span style="text-decoration:line-through;color:var(--g6);">${c.empresa}</span>
+        <span class="tag tag-ret-${c.retirado==='comercial'?'com':'cred'}">${c.retirado==='comercial'?'Ret. Comercial':'Ret. Crédito'}</span>
+        <span style="font-size:12px;color:var(--g6);">(${c.regional})</span>
+        ${c.justificativa?`<span class="retirado-just">💬 ${c.justificativa}</span>`:''}
+      </div>`).join('')}
+    </div>`;
+  }
+
+  document.getElementById('pautaConteudo').innerHTML=html;
+  updateExport();
+}
+
+// ── ROTAÇÃO ──
+function renderRotacao(){
+  ['a2','a3'].forEach(tipo=>{
+    const rot=tipo==='a2'?rotA2:rotA3;
+    document.getElementById('rot'+tipo.toUpperCase()).innerHTML=rot.map((r,i)=>`
+      <div class="rotation-item">
+        <div class="rotation-pos">${i+1}</div>
+        <div class="rotation-regional"style="${i===0?'color:var(--y1);font-weight:600':''}">${r}</div>
+        ${i===0?'<div class="rotation-note">→ PRIMEIRO</div>':''}
+        ${i===rot.length-1?'<div class="rotation-note">← ÚLTIMO</div>':''}
+      </div>`).join('');
+  });
+  const combHist=[...histA2.slice(-6).map(h=>({...h,tipo:'A2'})),...histA3.slice(-4).map(h=>({...h,tipo:'A3'}))].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,8);
+  document.getElementById('historicoRot').innerHTML=combHist.length?combHist.map(h=>`
+    <div style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(180,180,160,0.06);font-size:13px;">
+      <span style="font-family:'DM Mono';font-size:11px;color:var(--g6);min-width:78px;">${formatDateBR(h.data)}</span>
+      <span class="tag tag-${h.tipo.toLowerCase()}">${h.tipo}</span>
+      <span style="font-weight:500;color:var(--g2);">${h.primeiro}</span>
+      <span style="color:var(--g6);font-size:11px;">1º lugar</span>
+    </div>`).join(''):'<div style="color:var(--g6);font-size:13px;">Nenhum histórico ainda.</div>';
+}
+
+function rotacionar(tipo){
+  const rot=tipo==='a2'?rotA2:rotA3; const hist=tipo==='a2'?histA2:histA3;
+  hist.push({data:hoje(),primeiro:rot[0]});
+  const novo=[...rot.slice(1),rot[0]];
+  if(tipo==='a2'){rotA2=novo;saveState('cc_rotA2',rotA2);saveState('cc_histA2',histA2);}
+  else{rotA3=novo;saveState('cc_rotA3',rotA3);saveState('cc_histA3',histA3);}
+  renderRotacao(); renderOrdemDrag(); toast('Rotação avançada!');
+}
+
+function resetRotacao(tipo){
+  if(!confirm('Resetar rotação para a ordem original?'))return;
+  if(tipo==='a2'){rotA2=[...REGIONAIS];saveState('cc_rotA2',rotA2);}
+  else{rotA3=[...REGIONAIS].reverse();saveState('cc_rotA3',rotA3);}
+  renderRotacao(); renderOrdemDrag(); toast('Rotação resetada.');
+}
+
+// ── ORDEM MANUAL (botões ↑ ↓) ──
+function getOrdemAtual(){
+  const dia=diaSemana(hoje());
+  const baseRot=dia===5?[...rotA3]:[...rotA2];
+  return(ordemManual&&ordemManual.data===hoje())?[...ordemManual.ordem]:[...baseRot];
+}
+
+function renderOrdemDrag(){
+  const ordem=getOrdemAtual();
+  const el=document.getElementById('ordemDragList');
+  el.innerHTML='';
+  ordem.forEach((r,i)=>{
+    const div=document.createElement('div');
+    div.className='ordem-item';
+
+    const num=document.createElement('span');
+    num.className='ordem-num';
+    num.textContent=(i+1)+'.';
+
+    const name=document.createElement('span');
+    name.className='ordem-name';
+    name.textContent=r;
+    if(i===0){
+      const badge=document.createElement('span');
+      badge.style.cssText='font-size:10px;color:var(--y3);font-family:DM Mono,monospace;margin-left:6px;';
+      badge.textContent='→ 1º';
+      name.appendChild(badge);
+    }
+    if(i===ordem.length-1){
+      const badge=document.createElement('span');
+      badge.style.cssText='font-size:10px;color:var(--g6);font-family:DM Mono,monospace;margin-left:6px;';
+      badge.textContent='← último';
+      name.appendChild(badge);
+    }
+
+    const arrows=document.createElement('div');
+    arrows.className='ordem-arrows';
+
+    const btnUp=document.createElement('button');
+    btnUp.className='arrow-btn';
+    btnUp.textContent='↑';
+    btnUp.disabled=(i===0);
+    btnUp.onclick=()=>moverRegional(i,-1);
+
+    const btnDown=document.createElement('button');
+    btnDown.className='arrow-btn';
+    btnDown.textContent='↓';
+    btnDown.disabled=(i===ordem.length-1);
+    btnDown.onclick=()=>moverRegional(i,1);
+
+    arrows.appendChild(btnUp);
+    arrows.appendChild(btnDown);
+    div.appendChild(num);
+    div.appendChild(name);
+    div.appendChild(arrows);
+    el.appendChild(div);
+  });
+}
+
+function moverRegional(idx, dir){
+  const ordem=getOrdemAtual();
+  const novoIdx=idx+dir;
+  if(novoIdx<0||novoIdx>=ordem.length)return;
+  [ordem[idx],ordem[novoIdx]]=[ordem[novoIdx],ordem[idx]];
+  if(!ordemManual||ordemManual.data!==hoje()) ordemManual={data:hoje(),ordem:[...ordem],aplicada:false};
+  else ordemManual.ordem=[...ordem];
+  renderOrdemDrag();
+}
+
+function salvarOrdemManual(){
+  if(!ordemManual||ordemManual.data!==hoje()){
+    const dia=diaSemana(hoje());
+    const baseRot=dia===5?rotA3:rotA2;
+    ordemManual={data:hoje(),ordem:[...baseRot],aplicada:true};
+  }
+  ordemManual.aplicada=true;
+  saveState('cc_ordemManual',ordemManual);
+  gerarPauta(); toast('⚠️ Ordem manual aplicada para hoje!');
+}
+
+function resetOrdemManual(){
+  if(!confirm('Restaurar a ordem rotativa para hoje?'))return;
+  ordemManual=null;
+  saveState('cc_ordemManual',null);
+  renderOrdemDrag(); gerarPauta(); toast('Ordem rotativa restaurada.');
+}
+
+// ── PRÉ COMITÊ ──
+function adicionarPreCaso(){
+  const empresa=document.getElementById('pre-empresa').value.trim();
+  const regional=document.getElementById('pre-regional').value;
+  const data=document.getElementById('pre-data').value;
+  if(!empresa||!regional||!data){toast('Preencha empresa, regional e data.');return;}
+  preCasos.push({id:Date.now(),empresa,regional,data});
+  saveState('cc_precasos',preCasos);
+  document.getElementById('pre-empresa').value='';
+  document.getElementById('pre-regional').value='';
+  toast(`✅ "${empresa}" adicionado ao Pré Comitê!`);
+  renderPreConteudo();
+}
+
+function removerPreCaso(id){
+  if(!confirm('Remover este caso do Pré Comitê?'))return;
+  preCasos=preCasos.filter(c=>String(c.id)!==String(id));
+  saveState('cc_precasos',preCasos);
+  renderPreConteudo(); toast('Caso removido.');
+}
+
+function renderPreConteudo(){
+  const data=document.getElementById('pre-data').value;
+  const lista=preCasos.filter(c=>!data||c.data===data);
+  const regionaisUnicas=[...new Set(lista.map(c=>c.regional))].length;
+  document.getElementById('preStatsCards').innerHTML=`
+    <div class="card"><div class="card-label">Casos para Pré Comitê</div><div class="card-value">${lista.length}</div><div class="card-desc">${regionaisUnicas} regional(is)</div></div>
+    <div class="card"><div class="card-label">Data selecionada</div><div class="card-value" style="font-size:22px;">${data?formatDateBR(data):'—'}</div><div class="card-desc">Quinta-feira · Pré Comitê</div></div>
+    <div class="card"><div class="card-label">Comitê na Sexta</div><div class="card-value" style="font-size:20px;color:var(--g4);">Alçada 3</div><div class="card-desc">10h30 · dia seguinte</div></div>`;
+  const el=document.getElementById('preConteudo');
+  if(!lista.length){el.innerHTML=`<div class="empty-state"><span>🔍</span>Nenhum caso cadastrado para esta data.</div>`;document.getElementById('preExportPreview').textContent='—';return;}
+  el.innerHTML=lista.map((c,i)=>`
+    <div class="pre-caso-block">
+      <div class="pre-caso-num">${i+1}.</div>
+      <div class="pre-caso-info">
+        <div class="pre-caso-nome">${c.empresa}</div>
+        <div class="pre-caso-regional">${c.regional}</div>
+      </div>
+      <span class="tag tag-a3">A3</span>
+      <button class="action-btn" onclick="removerPreCaso('${c.id}')" style="margin-left:8px;">✕</button>
+    </div>`).join('');
+  let txt=`PRÉ COMITÊ (${data?formatDateBR(data):'—'})\n*Alçada 3 — Quinta-feira*\nCasos para revisão prévia:\n\n`;
+  lista.forEach((c,i)=>{txt+=`${i+1}. ${c.empresa} (${c.regional})\n`;});
+  document.getElementById('preExportPreview').textContent=txt;
+}
+
+function copiarPreComite(){
+  const txt=document.getElementById('preExportPreview').textContent;
+  if(txt==='—'){toast('Nenhum dado para copiar.');return;}
+  navigator.clipboard.writeText(txt).then(()=>toast('✅ Copiado!')).catch(()=>toast('Erro ao copiar.'));
+}
+
+// ── EXPORTAR ──
+function updateExport(){
+  const dh=hoje(); const dia=diaSemana(dh);
+  const alcadaDia=dia===5?'A3':'A2'; const rotacao=getOrdemDoDia();
+  const casosHoje=casos.filter(c=>c.data===dh&&c.retirado==='nao');
+  const casosRetirados=casos.filter(c=>c.data===dh&&c.retirado!=='nao');
+  const regionaisComCaso=[...new Set(casosHoje.map(c=>c.regional))];
+  const regionaisOrdenadas=rotacao.filter(r=>regionaisComCaso.includes(r));
+  regionaisComCaso.forEach(r=>{if(!regionaisOrdenadas.includes(r))regionaisOrdenadas.push(r);});
+  let txt=`PAUTA COMITÊ (${formatDateBR(dh)})\n\n*${alcadaDia==='A2'?'Alçada 2 — 16h00':'Alçada 3 — 10h30'}*\n\n`;
+  let cont=1;
+  regionaisOrdenadas.forEach(reg=>{
+    const lista=casosHoje.filter(c=>c.regional===reg); if(!lista.length)return;
+    txt+=`${reg}\n`; lista.forEach(c=>{txt+=`${cont++}. ${c.empresa}\n`;}); txt+='\n';
+  });
+  if(casosRetirados.length){
+    txt+='—————————————\n*Casos Retirados*\n';
+    casosRetirados.forEach(c=>{txt+=`- ${c.empresa} (${c.regional}) — Ret. ${c.retirado==='comercial'?'Comercial':'Crédito'}${c.justificativa?' · '+c.justificativa:''}\n`;});
+  }
+  document.getElementById('exportPreview').textContent=txt||'— Nenhum caso cadastrado para hoje —';
+}
+
+function copiarTexto(){
+  navigator.clipboard.writeText(document.getElementById('exportPreview').textContent).then(()=>toast('✅ Copiado!')).catch(()=>toast('Erro ao copiar.'));
+}
+
+function toast(msg){
+  const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('inp-data').value=hoje();
+  const d=new Date(); const day=d.getDay();
+  let preDate=new Date(d);
+  if(day!==4){const diff=(4-day+7)%7||7; preDate.setDate(d.getDate()+diff);}
+  document.getElementById('pre-data').value=preDate.toISOString().split('T')[0];
+  updateHeader(); gerarPauta(); renderRotacao(); renderOrdemDrag();
+});
+</script>
+</body>
+</html>
